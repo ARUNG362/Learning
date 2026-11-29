@@ -304,6 +304,17 @@ th {
     flex-shrink: 0;
 }
 
+.warning {
+    display: inline-block;
+    background-color: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeeba;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
 
 @media (max-width: 600px) {
     .site-header h1 {

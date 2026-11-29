@@ -397,6 +397,91 @@ console.log(
 
             </div>
 
+            <div class="problem">
+                <button class="problem-toggle">
+                    <span>Problem 5: Maximum Sum of Distinct Subarrays With Length K <span class="warning">Time Exceeded in Leetcode</span></span>
+                    <span class="toggle-icon">+</span>
+                </button>
+
+                <div class="problem-content">
+                    <p>
+                        You are given an integer array nums and an integer k. Find the maximum subarray sum of all the subarrays of nums that meet the following conditions:
+                        <br>
+                        The length of the subarray is k, and
+                        <br>
+                        All the elements of the subarray are distinct.
+                        <br>
+                        Return the maximum subarray sum of all the subarrays that meet the conditions. If no subarray meets the conditions, return 0.
+                        <br>
+                        <br>
+                        A subarray is a contiguous non-empty sequence of elements within an array.
+                        <div class="example-box">
+                            <b>Input</b>: nums = [1,5,4,2,9,9,9], k = 3 <br>
+                            <b>Output</b>: 15 <br>
+                            <b>Explanation</b>: The subarrays of nums with length 3 are: <br>
+                            - [1,5,4] which meets the requirements and has a sum of 10. <br>
+                            - [5,4,2] which meets the requirements and has a sum of 11. <br>
+                            - [4,2,9] which meets the requirements and has a sum of 15. <br>
+                            - [2,9,9] which does not meet the requirements because the element 9 is repeated. <br>
+                            - [9,9,9] which does not meet the requirements because the element 9 is repeated. <br>
+                            We return 15 because it is the maximum subarray sum of all the subarrays that meet the conditions <br>
+                        </div>
+                    </p>
+                    <p>
+
+                    <label for="code5">JavaScript Solution</label>
+
+                    <textarea id="code5" class="code-editor" spellcheck="false">var maximumSubarraySum = function(nums, k) { 
+    let windowSum = 0;
+    let maxSum = 0;
+    let window = [];
+    let isDistinct = true;
+    for(let i=0;i<k;i++){
+        windowSum += nums[i];
+        if(isDistinct) isDistinct = !window.includes(nums[i]);
+        window.push(nums[i]);
+    }
+    if(isDistinct) maxSum = windowSum;
+
+    for(let i=k;i<nums.length;i++){
+        windowSum -= nums[i-k];
+        window.shift();
+        windowSum += nums[i];
+        window.push(nums[i]);
+        if(new Set(window).size == k){
+            maxSum = Math.max(windowSum, maxSum);
+        }
+        
+    }
+
+    return maxSum;
+    
+};
+
+console.log(
+    maximumSubarraySum([1,5,4,2,9,9,9],3)
+)
+
+/**
+ * Time: O(nk)
+ * Space: O(k)
+ */
+</textarea>
+
+                    <button class="run-button" data-editor="code5" data-output="output5">
+                        Run Code
+                    </button>
+
+                    <div class="output-box">
+                        <strong>Output</strong>
+                        <pre id="output5">Click Run Code to execute.</pre>
+                    </div>
+                </div>
+
+
+
+            </div>
+
         </section>
         
 
@@ -425,6 +510,18 @@ console.log(
                     rel="noopener noreferrer" class="reference-card">
                     <div>
                         <h3>Maximum Average Subarray I: leetcode.com</h3>
+                    </div>
+                    <span>↗</span>
+                </a>
+
+            </div>
+    
+            <div class="reference-list">
+
+                <a href="https://leetcode.com/problems/maximum-sum-of-distinct-subarrays-with-length-k/description/" target="_blank"
+                    rel="noopener noreferrer" class="reference-card">
+                    <div>
+                        <h3>Maximum Sum of Distinct Subarrays With Length K: leetcode.com</h3>
                     </div>
                     <span>↗</span>
                 </a>
