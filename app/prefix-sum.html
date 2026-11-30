@@ -210,6 +210,69 @@ multipleRangeSum(
                         </div>
                     </div>
                 </div>
+    
+                <div class="problem">
+                    <button class="problem-toggle">
+                        <span>Problem 3: Find the Pivot Index</span>
+                        <span class="toggle-icon">+</span>
+                    </button>
+
+                    <div class="problem-content">
+                        <p>
+                            Given an integer array nums, find the pivot index of the array.
+                            <br>
+                            A pivot index is an index where the sum of all elements strictly to its left is equal to the sum of all elements strictly to its right.
+                            <br>
+                            If no such index exists, return -1.
+                        </p>    
+                        <div class="example-box">
+                            <b>Input</b>: nums = [1, 7, 3, 6, 5, 6] <br>
+                            <b>Output</b>: 3 <br>
+                        </div>
+
+                        <label for="code3">JavaScript Solution</label>
+
+                        <textarea id="code3" class="code-editor" spellcheck="false">function pivotIndex(arr){
+    if(arr.length === 0) return -1;
+    let prefixSumArr = [arr[0]];
+
+    for(let i=1;i<arr.length;i++){
+        prefixSumArr[i] = prefixSumArr[i-1] + arr[i];
+    }
+
+    for(let i=0;i<arr.length;i++){
+        let left = (i==0)? 0 : prefixSumArr[i-1]; 
+        let right = prefixSumArr[arr.length-1] - prefixSumArr[i];
+
+
+        if(left == right){
+            return i;
+        }
+        
+    }
+    return -1;
+}
+
+console.log(
+    pivotIndex([1, 7, 3, 6, 5, 6])
+);
+
+/**
+ * Time: O(n) + O(n) = O(n)
+ * Space: O(n)
+ */
+</textarea>
+
+                        <button class="run-button" data-editor="code3" data-output="output3">
+                            Run Code
+                        </button>
+
+                        <div class="output-box">
+                            <strong>Output</strong>
+                            <pre id="output3">Click Run Code to execute.</pre>
+                        </div>
+                    </div>
+                </div>
 
             </section>
 
