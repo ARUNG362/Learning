@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HashMap Fundamentals | DSA Learning Hub</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <a href="hashmap.html" class="back-link">← HashMap</a>
+            <h2>HashMap Fundamentals</h2>
+            <!-- <p>Maximum Sum Subarray Problem</p> -->
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="content-section">
+            <h2>1. What is HashMap?</h2>
+
+            <p>
+                A HashMap is a data structure that stores information in key-value pairs.
+            </p>
+
+            <p>
+                Each key is associated with a value.
+            </p>
+
+            <p>
+                For example, imagine we have student names and their marks.
+            </p>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Key (Student)</th>
+                            <th>Value (Marks)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Arun</td>
+                            <td>30</td>
+                        </tr>
+                        <tr>
+                            <td>Kumar</td>
+                            <td>90</td>
+                        </tr>
+                        <tr>
+                            <td>Agru</td>
+                            <td>99</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <p>
+                Instead of searching through an entire array to find Arun's marks, we can directly access the value using the key.
+            </p>
+
+            <p>
+                In JavaScript, we can implement this using Map.
+            </p>
+            <pre>const students = new Map();
+
+students.set("Arun", 85);
+students.set("Kumar", 90);
+students.set("Vijay", 78);
+students.set("Raj", 95);
+
+console.log(students.get("Arun")); // 85
+console.log(students.get("Vijay")); // 78</pre>
+
+            <ul>
+                <li><strong>set():</strong> inserts a key-value pair.</li>
+                <li><strong>get():</strong> retrieves a value using its key.</li>
+                <li><strong>has():</strong> checks whether a key exists.</li>
+                <li><strong>delete():</strong> removes a key-value pair.</li>
+                <li><strong>size:</strong> returns the number of entries.</li>
+            </ul>
+        </section>
+
+        <section class="content-section">
+            <h2>2. Why do we need HashMaps?</h2>
+            <p>Let's understand this using a problem.</p>
+            <div class="example-box">
+                    <p><b>Problem: Find whether an array contains a particular number.</b></p>
+                    <p>Consider:</p>
+                    <pre>const arr = [10, 20, 30, 40, 50];
+
+const target = 40;</pre>
+                    <p>The simplest approach is linear search.</p>
+                    <pre>function search(arr, target) {
+    for (let i = 0; i < arr.length; i++) {
+        if (arr[i] === target) {
+            return true;
+        }
+    }
+
+    return false;
+}</pre>
+                <p><b>Time complexity:</b> O(n)</p>
+            </div>
+
+            <p>Why?</p>
+            <p>In the worst case, we may need to check every element.</p>
+            <p>Now imagine we need to perform this search 1,000 times.</p>
+            <p>Repeatedly traversing the array can become expensive.</p>
+            <p>We can use a HashSet or HashMap to improve lookup performance.</p>    
+                
+            
+
+            <pre>const arr = [10, 20, 30, 40, 50];
+
+const set = new Set(arr);
+
+console.log(set.has(40)); // true
+console.log(set.has(90)); // false</pre>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Operation</th>
+                            <th>Array</th>
+                            <th>HashMap / HashSet</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Search</td>
+                            <td>O(n)</td>
+                            <td>O(1) average</td>
+                        </tr>
+                        <tr>
+                            <td>Insert</td>
+                            <td>O(1) at end</td>
+                            <td>O(1) average</td>
+                        </tr>
+                        <tr>
+                            <td>Delete</td>
+                            <td>O(n)</td>
+                            <td>O(1) average</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p><b>Note: </b> <i>HashMap operations are O(1) on average, not guaranteed. Collisions and implementation details can affect performance.</i></p>
+            <p><b>Important:</b> The biggest advantage of HashMaps is fast lookup.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>3. How does a HashMap work internally?</h2>
+            <p>This is the most important fundamental concept.</p>
+            <p>How does a HashMap retrieve a value so quickly without searching through every key?</p>
+            <p>The answer is <b>Hashing</b>.</p>
+            <p>A HashMap uses a hash function to convert a key into an index where its value can be stored.</p>
+    
+            <div class="process-visualization">
+
+                <!-- Step 1 -->
+                <div class="process-step">
+                    <h3>Step 1: Insert a key-value pair</h3>
+                    <pre>map.set("Arun", 85);</pre>
+
+                    <div class="key-value">
+                        <span>Key: <b>Arun</b></span>
+                        <span>Value: <b>85</b></span>
+                    </div>
+                </div>
+
+                <div class="process-arrow">↓</div>
+
+                <!-- Step 2 -->
+                <div class="process-step">
+                    <h3>Step 2: Apply the hash function</h3>
+
+                    <div class="process-flow">
+                        <div class="process-item">Arun</div>
+                        <span>→</span>
+                        <div class="process-item">Hash Function</div>
+                        <span>→</span>
+                        <div class="process-result">Index 3</div>
+                    </div>
+
+                    <p>The hash function converts the key into an array index.</p>
+                </div>
+
+                <div class="process-arrow">↓</div>
+
+                <!-- Step 3 -->
+                <div class="process-step">
+                    <h3>Step 3: Store the value at that index</h3>
+
+                    <div class="process-table">
+                        <div class="process-row">
+                            <span class="index">Index 0</span>
+                            <span class="process-value empty">Empty</span>
+                        </div>
+
+                        <div class="process-row">
+                            <span class="index">Index 1</span>
+                            <span class="process-value empty">Empty</span>
+                        </div>
+
+                        <div class="process-row">
+                            <span class="index">Index 2</span>
+                            <span class="process-value empty">Empty</span>
+                        </div>
+
+                        <div class="process-row active">
+                            <span class="index">Index 3</span>
+                            <span class="process-value">
+                                <b>Arun</b> → 85
+                            </span>
+                        </div>
+
+                        <div class="process-row">
+                            <span class="index">Index 4</span>
+                            <span class="process-value empty">Empty</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="process-arrow">↓</div>
+
+                <!-- Step 4 -->
+                <div class="process-step">
+                    <h3>Step 4: Retrieve the value</h3>
+
+                    <pre>map.get("Arun");</pre>
+
+                    <div class="process-output">
+                        <span>Result</span>
+                        <b>85</b>
+                    </div>
+
+                    <p>The HashMap calculates the index again and retrieves the value stored there.</p>
+                </div>
+
+            </div>
+            
+            <p><b>Important terminology</b></p>
+            <ul>
+                <li><strong>Hash Function:</strong> Converts a key into a hash value.</li>
+                <li><strong>Hashing:</strong> Process of generating a hash from a key.</li>
+                <li><strong>Bucket:</strong> Storage location for entries.</li>
+                <li><strong>Collision:</strong> When multiple keys map to the same bucket.</li>
+                <li><strong>Load Factor:</strong> 	Ratio of stored entries to available buckets.</li>
+                <li><strong>Rehashing:</strong> Reorganizing entries when the table grows</li>
+            </ul>
+
+
+        </section>
+
+        <section class="content-section">
+            <h2>4. What is a Hash Collision?</h2>
+            <p>Imagine two different keys produce the same bucket index.</p>
+            <div class="example-box">
+                    <p>For example:</p>
+                    <pre>Hash("Arun")  → 3
+Hash("Kumar") → 3</pre>
+            </div>
+
+            <p>Both keys are mapped to index 3.</p>
+            <p>This is called a <b>Hash Collision</b>.</p>
+            <p>A HashMap must handle collisions correctly.</p>
+
+            <p>Two common collision-handling techniques are:</p>
+            <ol>
+                <li><strong>Separate Chaining: </strong> Store multiple entries in the same bucket, often using a linked structure.</li>
+                <li><strong>Open Addressing: </strong>  Find another available slot in the table.</li>
+            </ol>
+            
+        </section>
+
+        <section class="content-section">
+            <h2>5. JavaScript: Map vs Object vs Set</h2>
+            <p>JavaScript provides three commonly used structures.</p>
+ 
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Map</th>
+                            <th>Object</th>
+                            <th>Set</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Key-value pairs</td>
+                            <td>Yes</td>
+                            <td>Yes</td>
+                            <td>No</td>
+                        </tr>
+                        <tr>
+                            <td>Unique keys</td>
+                            <td>Yes</td>
+                            <td>Yes</td>
+                            <td>Unique Values</td>
+                        </tr>
+                        <tr>
+                            <td>Any key type</td>
+                            <td>Yes</td>
+                            <td>Mostly strings/symbols</td>
+                            <td>Any Value</td>
+                        </tr>
+                        <tr>
+                            <td>Size property</td>
+                            <td>Yes</td>
+                            <td>No direct property</td>
+                            <td>Yes</td>
+                        </tr>
+                        <tr>
+                            <td>Fast lookup</td>
+                            <td>Yes</td>
+                            <td>Yes</td>
+                            <td>Yes</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p>For DSA problems:</p>
+            <ul>
+                <li>Use Map when you need key-value pairs.</li>
+                <li>Use Set when you only need to track unique values.</li>
+                <li>Use Object when you need a simple string-keyed dictionary.</li>
+            </ul>
+        </section>
+
+        <section class="content-section">
+            <h2>6. References & Further Reading</h2>
+
+            <p>
+                Explore these resources to understand HashMap Fundamentals
+            </p>
+
+            <div class="reference-list">
+
+                <a href="https://medium.com/@akashnadar14/fundamentals-of-hashmaps-f5595750faef" target="_blank"
+                    rel="noopener noreferrer" class="reference-card">
+                    <div>
+                        <h3>Fundamentals of HashMaps - Medium.com</h3>
+                        <!-- <p>Understand the problem, its history, and different approaches.</p> -->
+                    </div>
+                    <span>↗</span>
+                </a>
+
+            </div>
+        </section>
+
+
+    </main>
+
+    <footer class="site-footer">
+        <p>DSA Learning Hub</p>
+    </footer>
+
+    <script src="assets/js/app.js"></script>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WSLBKQ8Q"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    </script>
+
+</body>
+
+</html>

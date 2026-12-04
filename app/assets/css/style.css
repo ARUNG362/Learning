@@ -121,11 +121,13 @@ main {
 }
 
 .content-section p,
-.content-section ul {
+.content-section ul,
+.content-section ol {
     margin-bottom: 15px;
 }
 
-.content-section ul {
+.content-section ul,
+.content-section ol {
     padding-left: 25px;
 }
 
@@ -313,6 +315,171 @@ th {
     border-radius: 4px;
     font-size: 13px;
     font-weight: 600;
+}
+
+
+/* Reusable process visualization */
+
+.process-visualization {
+    margin-top: 25px;
+    padding: 22px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.process-step {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 18px;
+}
+
+.process-step h3 {
+    color: #172554;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.process-step p {
+    margin-top: 12px;
+    margin-bottom: 0;
+    color: #475569;
+}
+
+.process-arrow {
+    text-align: center;
+    font-size: 25px;
+    font-weight: bold;
+    color: #2563eb;
+    padding: 8px;
+}
+
+/* Key-value display */
+
+.key-value {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    color: #475569;
+}
+
+.key-value b {
+    color: #1d4ed8;
+}
+
+/* Flow visualization */
+
+.process-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.process-item,
+.process-result {
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.process-item {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+}
+
+.process-result {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+}
+
+/* Table visualization */
+
+.process-table {
+    max-width: 450px;
+    margin: 15px auto 0;
+}
+
+.process-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 15px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 6px;
+    border-radius: 6px;
+    background: #f8fafc;
+}
+
+.process-row.active {
+    background: #eff6ff;
+    border: 2px solid #2563eb;
+}
+
+.index {
+    font-weight: bold;
+    color: #475569;
+}
+
+.process-value {
+    color: #1d4ed8;
+    font-weight: bold;
+}
+
+.process-value.empty {
+    color: #94a3b8;
+    font-weight: normal;
+}
+
+/* Output display */
+
+.process-output {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #dcfce7;
+    border: 1px solid #86efac;
+    color: #166534;
+    padding: 14px 18px;
+    border-radius: 7px;
+    margin: 12px 0;
+}
+
+.process-output b {
+    font-size: 22px;
+}
+
+/* Responsive design */
+
+@media (max-width: 600px) {
+
+    .process-visualization {
+        padding: 12px;
+    }
+
+    .process-step {
+        padding: 13px;
+    }
+
+    .process-flow {
+        gap: 8px;
+    }
+
+    .process-item,
+    .process-result {
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+
+    .process-row {
+        padding: 10px;
+    }
 }
 
 
