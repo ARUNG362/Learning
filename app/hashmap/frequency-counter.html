@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frequency Counting | DSA Learning Hub</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <a href="hashmap.html" class="back-link">← HashMap</a>
+            <h2>Frequency Counting</h2>
+            <!-- <p>Maximum Sum Subarray Problem</p> -->
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="content-section">
+            <h2>1. What is Frequency Counting?</h2>
+
+            <p>
+                Frequency counting means counting how many times each element appears in a collection.
+            </p>
+
+            <p>
+                Instead of repeatedly searching through the array, we can use a HashMap to maintain the frequency of each element.
+            </p>
+        </section>
+
+        <section class="content-section">
+            <h2>2. How do we implement Frequency Counting?</h2>
+            <p>Let's start with an empty Map.</p>
+            <div class="example-box">
+                    <pre>const nums = [1, 2, 2, 3, 1, 1, 4, 2];
+
+const freq = new Map();</pre>
+                    <p>Now traverse the array one element at a time.</p>
+                    <p>For every element: <br>
+1. Check whether the element already exists in the Map. <br>
+2. If it exists, increase its frequency by 1. <br>
+3. Otherwise, insert it with a frequency of 1.</p>
+
+                    <pre>function countFrequency(nums) {
+
+    const freq = new Map();
+
+    for (let num of nums) {
+
+        if (freq.has(num)) {
+            freq.set(num, freq.get(num) + 1);
+        } else {
+            freq.set(num, 1);
+        }
+
+    }
+
+    return freq;
+}
+
+const nums = [1, 2, 2, 3, 1, 1, 4, 2];
+
+console.log(countFrequency(nums));
+
+Output:
+Map(4) {
+    1 => 3,
+    2 => 3,
+    3 => 1,
+    4 => 1
+}</pre>
+            </div>
+
+        </section>
+
+        <section class="content-section">
+            <h2>3. Practice Problems</h2>
+
+            <p>Expand each problem to view its solution and run the code.</p>
+
+            <div class="problem">
+                <button class="problem-toggle">
+                    <span>Problem 1: Majority Element</span>
+                    <span class="toggle-icon">+</span>
+                </button>
+
+                <div class="problem-content">
+                    <p>
+                        Given an array of size n, find the element that appears more than n / 2 times.
+                    </p>
+
+                    <div class="example-box">
+                        <pre>Input: [3, 2, 3]
+
+Output: 3</pre>
+                    </div>
+
+                    <label for="code1">JavaScript Solution</label>
+
+                    <textarea id="code1" class="code-editor" spellcheck="false">function majorityElement(arr){
+    let map = new Map();
+
+    for(let i=0;i<arr.length;i++){
+        if(map.has(arr[i])){
+            map.set(arr[i], map.get(arr[i]) + 1);
+        } else{
+            map.set(arr[i],1);
+        }
+        if(map.get(arr[i]) > arr.length/2){
+            return arr[i];
+        }
+    }
+
+    console.log(map);
+}
+
+console.log(majorityElement([3, 2, 3]));
+
+/**
+ * Time: O(n)
+ * Space: O(m)
+*/</textarea>
+
+                    <button class="run-button" data-editor="code1" data-output="output1">
+                        Run Code
+                    </button>
+
+                    <div class="output-box">
+                        <strong>Output</strong>
+                        <pre id="output1">Click Run Code to execute.</pre>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="problem">
+                <button class="problem-toggle">
+                    <span>Problem 2: Valid Anagram</span>
+                    <span class="toggle-icon">+</span>
+                </button>
+
+                <div class="problem-content">
+                    <p>
+                        Given two strings s and t, determine whether t is an anagram of s.
+                    </p>
+                    <p>
+                        An anagram means both strings contain exactly the same characters with the same frequencies, but their order can be different.
+                    </p>
+
+                    <label for="code2">JavaScript Solution</label>
+
+                    <textarea id="code2" class="code-editor" spellcheck="false">function validAnagram(str1, str2){
+    if(str1.length !== str2.length) return false;
+    
+    let map1 = new Map();
+    let map2 = new Map();
+
+    for(let i=0;i<str1.length;i++){
+        map1.set(str1[i], (map1.has(str1[i])? map1.get(str1[i]) + 1 : 1));
+        map2.set(str2[i], (map2.has(str2[i])? map2.get(str2[i]) + 1 : 1));
+    }
+
+
+    for(let i=0;i<str1.length;i++){
+        if(map1.get(str1[i]) !== map2.get(str1[i])){
+            return false;
+        }
+    }
+    return true;
+}
+
+s = "anagram"
+t = "nagaram"
+
+console.log(validAnagram(s,t))
+
+/**
+ * Time: O(n)
+ * Space: O(n)
+*/</textarea>
+
+                    <button class="run-button" data-editor="code2" data-output="output2">
+                        Run Code
+                    </button>
+
+                    <div class="output-box">
+                        <strong>Output</strong>
+                        <pre id="output2">Click Run Code to execute.</pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="problem">
+                <button class="problem-toggle">
+                    <span>Problem 3: First Unique Character in a String</span>
+                    <span class="toggle-icon">+</span>
+                </button>
+
+                <div class="problem-content">
+                    <p>
+                        Given a string, find the first character that appears only once.
+                    </p>
+
+                    <label for="code3">JavaScript Solution</label>
+
+                    <textarea id="code3" class="code-editor" spellcheck="false">function findFirstUniqueChar(str){
+    let map = new Map();
+
+    for(let i=0;i<str.length;i++){
+        map.set(str[i], (map.has(str[i])? map.get(str[i]) + 1 : 1));   
+    }
+
+    
+    for(let i=0;i<str.length;i++){
+        if(map.get(str[i]) == 1) return str[i];
+    }
+
+    return null;
+}
+
+console.log(findFirstUniqueChar("leetcode"));
+
+/**
+ * Time: O(n)
+ * Space: O(n)
+*/</textarea>
+
+                    <button class="run-button" data-editor="code3" data-output="output3">
+                        Run Code
+                    </button>
+
+                    <div class="output-box">
+                        <strong>Output</strong>
+                        <pre id="output3">Click Run Code to execute.</pre>
+                    </div>
+                </div>
+
+
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>DSA Learning Hub</p>
+    </footer>
+
+    <script src="../assets/js/app.js"></script>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WSLBKQ8Q"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    </script>
+
+</body>
+
+</html>
