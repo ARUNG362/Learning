@@ -281,7 +281,275 @@ Hash("Kumar") → 3</pre>
         </section>
 
         <section class="content-section">
-            <h2>5. JavaScript: Map vs Object vs Set</h2>
+            <h2>5. What are Load Factor, Resizing and Rehashing?</h2>
+
+            <h3>1. Load Factor</h3>
+
+            <p>
+                Load factor measures how full a hash table is.
+                It is the ratio of the number of stored entries to the
+                total number of available buckets.
+            </p>
+
+            <div class="example-box">
+                <pre>Load Factor = Number of Entries / Number of Buckets
+        For example:
+        - Number of buckets = 10
+        - Number of entries = 7
+        - Load factor = 7 / 10 = 0.7</pre>
+
+                <p>
+                    A higher load factor generally increases the possibility
+                    of collisions and can affect performance.
+                </p>
+
+                <p>
+                    In Java's HashMap, the default load factor is
+                    <b>0.75</b>.
+                </p>
+            </div>
+            <br>
+            <h3>2. Resizing</h3>
+
+            <p>
+                When a hash table becomes too full and its load factor
+                exceeds a predefined threshold, the hash table increases
+                its capacity.
+            </p>
+
+            <p>For example, imagine a hash table with 8 buckets:</p>
+
+            <div class="process-visualization">
+
+                <h3>Before Resizing (8 Buckets)</h3>
+
+                <div class="process-table">
+                    <div class="process-row">
+                        <span class="index">Index 0</span>
+                        <span class="process-value">A</span>
+                    </div>
+                    <div class="process-row">
+                        <span class="index">Index 1</span>
+                        <span class="process-value">B</span>
+                    </div>
+                    <div class="process-row">
+                        <span class="index">Index 2</span>
+                        <span class="process-value">C</span>
+                    </div>
+                    <div class="process-row">
+                        <span class="index">Index 3</span>
+                        <span class="process-value">D</span>
+                    </div>
+                    <div class="process-row">
+                        <span class="index">Index 4</span>
+                        <span class="process-value">E</span>
+                    </div>
+                    <div class="process-row">
+                        <span class="index">Index 5</span>
+                        <span class="process-value">F</span>
+                    </div>
+                    <div class="process-row">
+                        <span class="index">Index 6</span>
+                        <span class="process-value">G</span>
+                    </div>
+                    <div class="process-row">
+                        <span class="index">Index 7</span>
+                        <span class="process-value empty">Empty</span>
+                    </div>
+                </div>
+
+                <div class="process-arrow">↓</div>
+
+                <div class="process-result">
+                    Capacity Increased: 8 → 16
+                </div>
+
+                <div class="process-arrow">↓</div>
+
+                <h3>After Resizing (16 Buckets)</h3>
+
+                <div class="process-table">
+                    <div class="process-row">
+                        <span class="index">Index 0</span>
+                        <span class="process-value">A</span>
+                    </div>
+                    <div class="process-row">
+                        <span class="index">Index 1</span>
+                        <span class="process-value empty">Empty</span>
+                    </div>
+                    <div class="process-row">
+                        <span class="index">Index 2</span>
+                        <span class="process-value">B</span>
+                    </div>
+                    <div class="process-row">
+                        <span class="index">Index 3</span>
+                        <span class="process-value empty">Empty</span>
+                    </div>
+                    <div class="process-row">
+                        <span class="index">Index 4</span>
+                        <span class="process-value">C</span>
+                    </div>
+                    <div class="process-row">
+                        <span class="index">Index 5</span>
+                        <span class="process-value empty">Empty</span>
+                    </div>
+                    <div class="process-row">
+                        <span class="index">Index 6</span>
+                        <span class="process-value">D</span>
+                    </div>
+                    <div class="process-row">
+                        <span class="index">Index 7</span>
+                        <span class="process-value empty">Empty</span>
+                    </div>
+                    <div class="process-row">
+                        <span class="index">Index 8</span>
+                        <span class="process-value">E</span>
+                    </div>
+                    <div class="process-row">
+                        <span class="index">Index 9</span>
+                        <span class="process-value empty">Empty</span>
+                    </div>
+                    <div class="process-row">
+                        <span class="index">Index 10</span>
+                        <span class="process-value">F</span>
+                    </div>
+                    <div class="process-row">
+                        <span class="index">Index 11</span>
+                        <span class="process-value empty">Empty</span>
+                    </div>
+                    <div class="process-row">
+                        <span class="index">Index 12</span>
+                        <span class="process-value">G</span>
+                    </div>
+                    <div class="process-row">
+                        <span class="index">Index 13</span>
+                        <span class="process-value empty">Empty</span>
+                    </div>
+                    <div class="process-row">
+                        <span class="index">Index 14</span>
+                        <span class="process-value empty">Empty</span>
+                    </div>
+                    <div class="process-row">
+                        <span class="index">Index 15</span>
+                        <span class="process-value empty">Empty</span>
+                    </div>
+                </div>
+
+                <p>
+                    Illustration only. Actual bucket positions depend on
+                    the hash values and the hash table's indexing algorithm.
+                </p>
+            </div>
+
+            <p>
+                <b>Resizing:</b> Increasing the capacity of the hash table
+                to accommodate more entries and maintain efficient operations.
+            </p>
+
+            <h3>3. Rehashing</h3>
+
+            <p>
+                After resizing, existing entries may need to be redistributed
+                into the new bucket array.
+            </p>
+
+            <p>
+                This happens because the bucket index depends on the
+                hash value and the table's capacity.
+            </p>
+
+            <pre>Old Index = hash(key) % 8
+New Index = hash(key) % 16</pre>
+
+            <p>
+                Since the capacity has changed, an entry may now belong
+                to a different bucket.
+            </p>
+
+            <div class="example-box">
+                <p><b>Important Java HashMap details</b></p>
+
+                <ul>
+                    <li>Default initial capacity: <b>16</b></li>
+                    <li>Default load factor: <b>0.75</b></li>
+                    <li>Default resize threshold: <b>12</b> entries (16 × 0.75)</li>
+                    <li>When resizing, capacity typically doubles.</li>
+                </ul>
+            </div>
+            <br>
+            <h3>Quick Comparison</h3>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Concept</th>
+                            <th>Meaning</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Load Factor</td>
+                            <td>Measures how full the hash table is.</td>
+                        </tr>
+                        <tr>
+                            <td>Resizing</td>
+                            <td>Increases the capacity of the hash table.</td>
+                        </tr>
+                        <tr>
+                            <td>Rehashing</td>
+                            <td>Redistributes existing entries into the new table.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <section class="content-section">
+            <h2>6. Ordered vs Unordered Maps</h2>
+            <p>This is important because different programming languages handle iteration order differently.</p>
+ 
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Data structure</th>
+                            <th>Ordering</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>JavaScript Map</td>
+                            <td>Insertion order</td>
+                        </tr>
+                        <tr>
+                            <td>JavaScript Set</td>
+                            <td>Insertion order</td>
+                        </tr>
+                        <tr>
+                            <td>JavaScript Object</td>
+                            <td>Special property-order rules</td>
+                        </tr>
+                        <tr>
+                            <td>Java HashMap</td>
+                            <td>No order guarantee</td>
+                        </tr>
+                        <tr>
+                            <td>Java LinkedHashMap</td>
+                            <td>Insertion order</td>
+                        </tr>
+                        <tr>
+                            <td>Java TreeMap</td>
+                            <td>Sorted by key</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>7. JavaScript: Map vs Object vs Set</h2>
             <p>JavaScript provides three commonly used structures.</p>
  
             <div class="table-wrapper">
@@ -338,7 +606,7 @@ Hash("Kumar") → 3</pre>
         </section>
 
         <section class="content-section">
-            <h2>6. References & Further Reading</h2>
+            <h2>8. References & Further Reading</h2>
 
             <p>
                 Explore these resources to understand HashMap Fundamentals
