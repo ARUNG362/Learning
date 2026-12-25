@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binary Search | DSA Learning Hub</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <a href="../index.html" class="back-link">← All Topics</a>
+            <h2>Binary Search</h2>
+            <!-- <p>Maximum Sum Subarray Problem</p> -->
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="content-section">
+            <h2>1. What is Binary Search?</h2>
+
+            <p>
+                Binary Search is an efficient searching algorithm that finds a target element in a sorted array by repeatedly dividing the search space into two halves.
+            </p>
+
+            <p>
+                Instead of checking every element, it eliminates half of the remaining elements at each step.
+            </p>
+
+            <p>
+                <b>Important condition:</b> The array must be sorted for standard binary search to work.
+            </p>
+        </section>
+
+        <section class="content-section">
+            <h2>2. How does it work?</h2>
+            <p>Let's understand this using a problem.</p>
+            <div class="example-box">
+                    <p><b>Consider this sorted array:</b></p>
+                    <pre>const arr = [10, 20, 30, 40, 50, 60, 70, 80, 90];
+const target = 70;</pre>
+                <p>
+                    The algorithm follows three steps:
+                    <ol>
+                        <li>Find the middle index.</li>
+                        <li>Compare the middle element with the target.</li>
+                        <li>If the target is smaller, search the left half. If larger, search the right half.</li>
+                    </ol>
+                    Repeat until the target is found or the search space becomes empty.
+                </p>
+            </div>
+            
+        </section>
+
+        <section class="content-section">
+            <h2>3. Binary Search implementation (JavaScript)</h2>
+            <p>Here is the standard iterative implementation:</p>
+
+            <pre>function binarySearch(arr, target) {
+    let low = 0;
+    let high = arr.length - 1;
+
+    while (low <= high) {
+        let mid = Math.floor((low + high) / 2);
+
+        if (arr[mid] === target) {
+            return mid;
+        }
+        else if (arr[mid] < target) {
+            low = mid + 1;
+        }
+        else {
+            high = mid - 1;
+        }
+    }
+
+    return -1;
+}
+
+console.log(binarySearch([10, 20, 30, 40, 50, 60, 70, 80, 90], 70));
+// 6</pre>
+
+
+        </section>
+
+
+        <section class="content-section">
+            <h2>4. Time and space complexity</h2>
+ 
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Complexity</th>
+                            <th>Binary Search</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Best-case time</td>
+                            <td>O(1)</td>
+                        </tr>
+                        <tr>
+                            <td>Average-case time</td>
+                            <td>O(log n)</td>
+                        </tr>
+                        <tr>
+                            <td>Worst-case time</td>
+                            <td>O(log n)</td>
+                        </tr>
+                        <tr>
+                            <td>Auxiliary space (iterative)</td>
+                            <td>O(1)</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div>
+                    <p>
+                        Why O(log n)?
+                    </p>
+                    <p>
+                        Because the search space is halved in every iteration.
+                    </p>
+                    <p>
+                        For example, with 1,024 elements:
+                        <ul>
+                            <li>After 1 iteration: 512</li>
+                            <li>After 2 iterations: 256</li>
+                            <li>After 3 iterations: 128</li>
+                            <li>After 4 iterations: 64</li>
+                        </ul>
+                        It takes approximately 10 halvings to reduce 1,024 elements to one candidate.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2>5. Practice Problems</h2>
+
+            <p>Expand each problem to view its solution and run the code.</p>
+
+            <div class="problem">
+                <button class="problem-toggle">
+                    <span>Problem 1: Binary Search Implementation</span>
+                    <span class="toggle-icon">+</span>
+                </button>
+
+                <div class="problem-content">
+                    <label for="code1">JavaScript Solution</label>
+
+                    <textarea id="code1" class="code-editor" spellcheck="false">function binarySearch(arr, target){
+    let low = 0;
+    let high = arr.length - 1;
+
+    while(low <= high){
+        let mid = Math.floor((low + high) / 2);
+
+        if(arr[mid] == target){
+            return true;
+        } else if (arr[mid] < target){
+            low = mid + 1;
+        } else{
+            high = mid - 1;
+        }
+    }
+
+    return -1;
+}
+
+console.log(binarySearch([10, 20, 30, 40, 50, 60, 70, 80, 90], 20));</textarea>
+
+                    <button class="run-button" data-editor="code1" data-output="output1">
+                        Run Code
+                    </button>
+
+                    <div class="output-box">
+                        <strong>Output</strong>
+                        <pre id="output1">Click Run Code to execute.</pre>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="problem">
+                <button class="problem-toggle">
+                    <span>Problem 2: First Occurrence of an Element</span>
+                    <span class="toggle-icon">+</span>
+                </button>
+
+                <div class="problem-content">
+                    <div class="example-box">
+                        <pre>const arr = [1, 2, 2, 2, 2, 3, 4, 5];
+const target = 2;
+
+- First occurrence → index 1
+- Last occurrence → index 4</pre>
+                    </div>
+
+                    <label for="code2">JavaScript Solution</label>
+
+                    <textarea id="code2" class="code-editor" spellcheck="false">function firstOccurence(arr, target){
+    let low = 0;
+    let high = arr.length - 1;
+    let res = -1;
+    while(low <= high){
+        let mid = Math.floor((low + high)/2);
+
+        if(arr[mid] == target){
+            res = mid;
+            high = mid - 1;
+        }
+        else if(arr[mid] < target) {
+            low = mid + 1;
+        } else{
+            high = mid - 1;
+        }
+    }
+    console.log(res);
+}
+
+firstOccurence([1, 2, 2, 2, 2, 3, 4, 5], 2)</textarea>
+
+                    <button class="run-button" data-editor="code2" data-output="output2">
+                        Run Code
+                    </button>
+
+                    <div class="output-box">
+                        <strong>Output</strong>
+                        <pre id="output2">Click Run Code to execute.</pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="problem">
+                <button class="problem-toggle">
+                    <span>Problem 3: Find the First and Last Position of an Element in a Sorted Array</span>
+                    <span class="toggle-icon">+</span>
+                </button>
+
+                <div class="problem-content">
+                    <div class="example-box">
+                        <pre>arr = [5, 7, 7, 8, 8, 8, 10];
+target = 8;
+Output: [3, 5]</pre>
+                    </div>
+                    <label for="code3">JavaScript Solution</label>
+
+                    <textarea id="code3" class="code-editor" spellcheck="false">function searchRange(arr, target) {
+    let low = 0;
+    let high = arr.length - 1;
+    let lowIndex = -1;
+    while(low <= high){
+        let mid = Math.floor((low + high)/2);
+
+        if(arr[mid] == target){
+            lowIndex = mid;
+            high = mid - 1;
+        }
+        else if(arr[mid] < target) {
+            low = mid + 1;
+        } else{
+            high = mid - 1;
+        }
+    }
+
+    low = 0;
+    high = arr.length - 1;
+    let highIndex = -1;
+    while(low <= high){
+        let mid = Math.floor((low + high)/2);
+
+        if(arr[mid] == target){
+            highIndex = mid;
+            low = mid + 1;
+        }
+        else if(arr[mid] < target) {
+            low = mid + 1;
+        } else{
+            high = mid - 1;
+        }
+    }
+
+    console.log([lowIndex, highIndex]);
+}
+
+searchRange([1, 2, 2, 2, 2, 3, 4, 5], 2)
+</textarea>
+
+                    <button class="run-button" data-editor="code3" data-output="output3">
+                        Run Code
+                    </button>
+
+                    <div class="output-box">
+                        <strong>Output</strong>
+                        <pre id="output3">Click Run Code to execute.</pre>
+                    </div>
+                </div>
+
+
+
+            </div>
+
+            <div class="problem">
+                <button class="problem-toggle">
+                    <span>Problem 4: Search Insert Position</span>
+                    <span class="toggle-icon">+</span>
+                </button>
+
+                <div class="problem-content">
+                    <p>
+                        Given a sorted array and a target, return the index if the target exists. Otherwise, return the index where it should be inserted to maintain sorted order.
+                    </p>
+
+                    <div class="example-box">
+                        <pre>arr = [1, 3, 5, 6];
+target = 2;</pre>
+                    </div>
+                    <label for="code3">JavaScript Solution</label>
+
+                    <textarea id="code4" class="code-editor" spellcheck="false">function getInsertPosition(arr, target) {
+    let low = 0;
+    let high = arr.length - 1;
+
+    while (low <= high) {
+        let middle = Math.floor((high + low) / 2);
+
+        if (arr[middle] === target) {
+            return middle;
+        }
+        else if (arr[middle] < target) {
+            low = middle + 1;
+        }
+        else {
+            high = middle - 1;
+        }
+    }
+
+    return low;
+}
+
+console.log(getInsertPosition([1, 3, 5, 6], 2));</textarea>
+
+                    <button class="run-button" data-editor="code4" data-output="output4">
+                        Run Code
+                    </button>
+
+                    <div class="output-box">
+                        <strong>Output</strong>
+                        <pre id="output4">Click Run Code to execute.</pre>
+                    </div>
+                </div>
+
+
+
+            </div>
+
+            <div class="problem">
+                <button class="problem-toggle">
+                    <span>Problem 5: Search Target in Rotated Sorted Array</span>
+                    <span class="toggle-icon">+</span>
+                </button>
+
+                <div class="problem-content">
+                    <p>
+                        Given a rotated sorted array of distinct integers, return the index of the target.
+                    </p>
+
+                    <div class="example-box">
+                        <pre>arr = [40, 50, 60, 70, 10, 20, 30];
+target = 20;</pre>
+                    </div>
+                    <label for="code5">JavaScript Solution</label>
+
+                    <textarea id="code5" class="code-editor" spellcheck="false">function findTargetInRotatedArr(arr, target){
+    let low = 0;
+    let high = arr.length - 1;
+
+    while(low <= high){
+        let middle = Math.floor((low+high)/2);
+
+        if(arr[middle] == target){
+            return middle;
+        }
+
+        // Left half is sorted:
+        if(arr[low] < arr[middle]){
+            if(target >= arr[low] && target < arr[middle]){
+                high = middle - 1;
+            } else{
+                low = middle + 1;
+            }
+        } else{
+            if(target > arr[middle] && target < arr[high]){
+                low = middle + 1;
+            } else{
+                high = middle - 1;
+            }
+        }
+    }
+}
+
+console.log(findTargetInRotatedArr([40, 50, 60, 70, 10, 20, 30], 20))</textarea>
+
+                    <button class="run-button" data-editor="code5" data-output="output5">
+                        Run Code
+                    </button>
+
+                    <div class="output-box">
+                        <strong>Output</strong>
+                        <pre id="output5">Click Run Code to execute.</pre>
+                    </div>
+                </div>
+
+
+
+            </div>
+    
+            <div class="problem">
+                <button class="problem-toggle">
+                    <span>Problem 6: Find the Minimum Element in a Rotated Sorted Array</span>
+                    <span class="toggle-icon">+</span>
+                </button>
+
+                <div class="problem-content">
+                    <p>
+                        Given a sorted array that has been rotated, find its minimum element.
+                    </p>
+
+                    <div class="example-box">
+                        <pre>arr = [4, 5, 6, 7, 0, 1, 2];
+Output: 0</pre>
+                    </div>
+                    <label for="code6">JavaScript Solution</label>
+
+                    <textarea id="code6" class="code-editor" spellcheck="false">function findMinInRotatedSortedArray(arr){
+    let low = 0;
+    let high = arr.length - 1;
+
+    while(low < high){
+        let mid = Math.floor((low+high)/2);
+
+        if(arr[mid] > arr[high]){
+            low = mid + 1;
+        } else{
+            high = mid;
+        }
+    }
+    return arr[low];
+}
+
+console.log(
+    findMinInRotatedSortedArray( [4, 5, 6, 7, 0, 1, 2])
+);</textarea>
+
+                    <button class="run-button" data-editor="code6" data-output="output6">
+                        Run Code
+                    </button>
+
+                    <div class="output-box">
+                        <strong>Output</strong>
+                        <pre id="output6">Click Run Code to execute.</pre>
+                    </div>
+                </div>
+
+
+
+            </div>
+
+            <div class="problem">
+                <button class="problem-toggle">
+                    <span>Problem 7: Find the Maximum Element in a Rotated Sorted Array</span>
+                    <span class="toggle-icon">+</span>
+                </button>
+
+                <div class="problem-content">
+                    <p>
+                        Given a sorted array that has been rotated, find its maximum element.
+                    </p>
+
+                    <div class="example-box">
+                        <pre>arr = [4, 5, 6, 7, 0, 1, 2];
+Output: 7</pre>
+                    </div>
+                    <label for="code7">JavaScript Solution</label>
+
+                    <textarea id="code7" class="code-editor" spellcheck="false">function findMaxInRotatedSortedArray(arr) {
+    let low = 0;
+    let high = arr.length - 1;
+
+    while (low < high) {
+        let mid = Math.floor((low + high) / 2);
+
+        if (arr[mid] > arr[high]) {
+            // Maximum is at mid or to its right
+            low = mid + 1;
+        } else {
+            // Maximum is to the left of mid
+            high = mid;
+        }
+    }
+
+    // The converged position is the minimum.
+    // The maximum is its previous position (circularly).
+    let minIndex = low;
+    let maxIndex = (minIndex - 1 + arr.length) % arr.length;
+
+    return arr[maxIndex];
+}
+console.log(findMaxInRotatedSortedArray([4, 5, 6, 7, 8, 9, 2]));</textarea>
+
+                    <button class="run-button" data-editor="code7" data-output="output7">
+                        Run Code
+                    </button>
+
+                    <div class="output-box">
+                        <strong>Output</strong>
+                        <pre id="output7">Click Run Code to execute.</pre>
+                    </div>
+                </div>
+
+
+
+            </div>
+
+        </section>
+
+        </section>
+
+        <section class="content-section">
+            <h2>6. References & Further Reading</h2>
+
+            <p>
+                Explore these resources to understand HashMap Fundamentals
+            </p>
+
+            <div class="reference-list">
+
+                <a href="https://www.geeksforgeeks.org/dsa/binary-search/" target="_blank"
+                    rel="noopener noreferrer" class="reference-card">
+                    <div>
+                        <h3>Binary Search - geeksforgeeks.org</h3>
+                        <!-- <p>Understand the problem, its history, and different approaches.</p> -->
+                    </div>
+                    <span>↗</span>
+                </a>
+
+            </div>
+        </section>
+
+
+    </main>
+
+    <footer class="site-footer">
+        <p>DSA Learning Hub</p>
+    </footer>
+
+    <script src="../assets/js/app.js"></script>
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WSLBKQ8Q"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    </script>
+
+</body>
+
+</html>
